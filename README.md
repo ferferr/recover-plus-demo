@@ -2,7 +2,7 @@
 
 A dual-mode (client & owner) booking web application built for a sports and deep tissue massage service in Bintulu, Sarawak. Designed to replace manual WhatsApp scheduling with real-time slot availability, deposit holds, and simple owner management.
 
-> **Demo Notice:** This repository uses local mock data so anyone can test both the client booking flow and the owner dashboard safely without affecting real schedules or customer details.
+> **Demo Notice:** This repository uses local mock data (`USE_LOCAL_MOCK = true`) so anyone can test both the client booking flow and the owner dashboard safely without affecting real schedules or customer details. Owner authentication is bypassed in this local demo mode.
 
 ## Key Features
 
@@ -25,6 +25,9 @@ The live production version integrates **Firebase Authentication** and **Cloud F
 - **Frontend:** Vanilla JavaScript, HTML5, CSS3
 - **Backend / Database (Production):** Firebase Auth & Cloud Firestore
 - **Hosting:** Netlify
+
+## Feedback & Contributions
+If you spot anything that can be fixed, refactored, or improved—whether it's code structure, UI/UX, or security—feel free to open an issue, submit a pull request, or let me know!
 
 ## Author
 **Fernandas Anggit Anak Japar**  
