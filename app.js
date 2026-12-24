@@ -408,16 +408,16 @@
 
     /* ---------- data (shared db, or an in-memory copy when the db is not available) ---------- */
     const FIREBASE_CFG = {
-        apiKey: "AIzaSyAEnYdm4kxRlsRJbFULgyA6jPZ8nSSV638",
-        authDomain: "recoverplusbintulu.firebaseapp.com",
-        projectId: "recoverplusbintulu",
-        storageBucket: "recoverplusbintulu.firebasestorage.app",
-        messagingSenderId: "106639802231",
-        appId: "1:106639802231:web:fd3ffcc069ca9bb8f2ab72",
-        measurementId: "G-F1EYN49H0M"
-    };
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID",
+    measurementId: "YOUR_MEASUREMENT_ID"
+};
 
-    const USE_LOCAL_MOCK = false;
+    const USE_LOCAL_MOCK = true;
 
     function initFirestoreDB() {
         if (!window.firebase || !FIREBASE_CFG.apiKey) return null;
@@ -617,7 +617,7 @@
     }
 
     /* ---------- messages ---------- */
-    const OWNER_WA = '60198179274';
+    const OWNER_WA = '60123456789';
     const LOCATIONS = {
         abf: { name: 'Kidurong', mapUrl: 'https://maps.app.goo.gl/o82Ceozg6psSmMtG7' },
         loc2: { name: 'Jepak', mapUrl: 'https://maps.app.goo.gl/4praga7gsE4qwTnm9' }
