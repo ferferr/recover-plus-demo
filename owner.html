@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Recover+ owner</title>
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,800&family=DM+Sans:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="icon" type="image/jpeg" href="/logo.jpg">
+<link rel="shortcut icon" href="/logo.jpg">
+<link rel="apple-touch-icon" href="/logo.jpg">
+</head>
+
+<body data-mode="owner">
+    <div class="wrap">
+        <header class="top">
+            <div class="mark" aria-hidden="true">
+                <img src="logo.jpg" alt="" class="mark-img">
+            </div>
+            <div class="brand">Recover+<small>Bintulu · Deep Tissue & Sports Massage</small></div>
+            
+        </header>
+        <nav class="tabs" role="tablist" aria-label="Sections">
+            <button role="tab" data-v="owner" aria-selected="true">Schedule</button>
+            <button role="tab" data-v="book" aria-selected="false">Add booking</button>
+        </nav>
+        <p class="proto" id="protoNote">Owner view. Not linked from the client page.</p>
+
+        <!-- BOOK -->
+        <section id="v-book" class="stack">
+            <div class="banner" id="ownerBanner" hidden>
+                <span><b>Adding a booking for a client.</b> It goes straight to confirmed, with no hold and no deposit
+                    step.</span>
+                <button class="btn ghost sm" id="ownerBannerExit">Back to Owner</button>
+            </div>
+
+            <div id="phasePick" class="stack">
+                <div class="panel">
+                    <h2>Service</h2>
+                    <div class="svc" id="svcCards"></div>
+                    <div class="pay-alert" role="note">
+                        <span class="pay-badge">Important</span>
+                        <strong>Deposit is paid through Whatsapp. Balance payment is done after massage (with masseur therapist).</strong>
+                    </div>
+                    <div class="f" id="stationWrap" style="margin:12px 0">
+                        <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:6px">Station
+                            location</span>
+                        <div class="row" role="radiogroup" aria-label="Station location"
+                            style="gap:10px;flex-wrap:wrap">
+                            <label class="check" style="font-size:1.05rem;padding:10px 14px">
+                                <input type="radio" name="stationSel" value="abf" checked
+                                    style="width:18px;height:18px">
+                                <span style="font-weight:600">Kidurong, Bintulu</span>
+                            </label>
+                            <label class="check" style="font-size:1.05rem;padding:10px 14px">
+                                <input type="radio" name="stationSel" value="loc2" style="width:18px;height:18px">
+                                <span style="font-weight:600">Jepak, Bintulu</span>
+                            </label>
+                        </div>
+                    </div>
+                    <label class="check"><input type="checkbox" id="outcall">
+                        <span><b>Outcall to my place</b> (+RM <span class="fee"></span>)<br>
+                            <span class="note">Travel time is blocked before and after, so the schedule never
+                                clashes.</span></span></label>
+                </div>
+
+                <div class="panel">
+                    <h2>Day and time</h2>
+                    <div id="pickerBook"></div>
+                    <p class="note" id="pickNote"></p>
+                </div>
+
+                <div class="panel">
+                    <h2>Your details</h2>
+                    <div class="fields">
+                        <label class="f">Name<input type="text" id="fName" autocomplete="name"
+                                placeholder="e.g. Aiman"></label>
+                        <label class="f">WhatsApp number<input type="tel" id="fPhone" autocomplete="tel"
+                                placeholder="e.g. 012 345 6789"></label>
+                    </div>
+                    <label class="f" id="addrWrap" hidden>Outcall address<input type="text" id="fAddr"
+                            placeholder="House number, street, area"></label>
+                    <label class="f">Sore or injured areas (optional)<input type="text" id="fNotes"
+                            placeholder="e.g. right calf tight after run"></label>
+                    <p id="summary" class="note">Pick a time to continue.</p>
+                    <div class="row"><button class="btn" id="holdBtn" disabled>Hold this slot</button></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Booking rules</h3>
+                    <ul class="rules" id="ruleList"></ul>
+                </div>
+            </div>
+
+            <div id="phaseHold" class="panel" hidden></div>
+            <div id="phaseEnd" class="panel" hidden></div>
+        </section>
+
+        <!-- OWNER -->
+        <section id="v-owner" class="stack" hidden>
+            <div class="panel">
+                <h2>Schedule</h2>
+                <div id="oDays"></div>
+                <div class="row">
+                    <button class="btn sm" id="oAdd">Add booking for a client</button>
+                    <button class="btn ghost sm" id="oBlockDay">Block this whole day</button>
+                </div>
+                <div class="fields">
+                    <label class="f">Block from<input type="time" id="bFrom" value="12:00"></label>
+                    <label class="f">Block until<input type="time" id="bTo" value="15:00"></label>
+                    <label class="f">Reason (only you see this)<input type="text" id="bWhy"
+                            placeholder="e.g. family, class"></label>
+                </div>
+                <div class="row"><button class="btn ghost sm" id="oBlockHrs">Block these hours</button></div>
+            </div>
+
+            <div class="panel" id="oListPanel">
+                <h2 id="oTitle">Day</h2>
+                <div id="oList"></div>
+                <div class="row">
+                    <input id="oSearch" type="text" placeholder="Search booking ID, name, or phone..."
+                        autocomplete="off" />
+                    <button type="button" id="oSearchClear" class="btn ghost sm" hidden>Clear</button>
+                </div>
+            </div>
+
+            <details class="panel">
+                <summary>Rules the system enforces</summary>
+                <div class="rulesgrid">
+                    <label class="f">Clean-up after each session (min)<input type="number" id="r_buffer" min="0"
+                            max="60" step="5"></label>
+                    <label class="f">Unpaid hold lasts (min)<input type="number" id="r_hold" min="5" max="60"
+                            step="5"></label>
+                    <label class="f">Free cancel or move until (hours before)<input type="number" id="r_cutoffH" min="0"
+                            max="72"></label>
+                    <label class="f">Outcall notice needed (hours)<input type="number" id="r_outcallNoticeH" min="0"
+                            max="72"></label>
+                    <label class="f">Deposit (RM)<input type="number" id="r_deposit" min="0" max="500" step="5"></label>
+                    <label class="f">Outcall fee (RM)<input type="number" id="r_outcallFee" min="0" max="100"
+                            step="5"></label>
+                </div>
+                <p class="note">Changes apply to new bookings. Existing bookings keep the times they were saved with.
+                </p>
+            </details>
+        </section>
+    </div>
+
+    <div id="ownerGate" class="gate" hidden>
+        <div class="gate-card">
+            <div class="gate-head">
+                <h2>Recover+ Owner</h2>
+                <p class="note">Sign in to manage bookings, holds, and blocked days.</p>
+            </div>
+
+            <label for="ownerEmailIn">Email</label>
+            <input id="ownerEmailIn" type="email" autocomplete="email" placeholder="owner@recoverplus.com" />
+
+            <label for="ownerPassIn">Password</label>
+            <div class="pass-wrap">
+                <input id="ownerPassIn" type="password" autocomplete="current-password"
+                    placeholder="Enter your password" />
+                <button type="button" id="togglePassBtn" class="pass-toggle" aria-label="Show password">Show</button>
+            </div>
+
+            <p id="ownerAuthErr" class="gate-err" hidden></p>
+
+            <button type="button" id="ownerUnlockBtn" class="btn gate-btn">Sign in</button>
+            <button type="button" id="ownerForgotBtn" class="btn ghost sm gate-forgot">Forgot password?</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

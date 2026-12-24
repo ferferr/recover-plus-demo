@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title data-i18n="pageTitle">Recover+ booking</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,800&family=DM+Sans:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="icon" type="image/jpeg" href="/logo.jpg">
+    <link rel="shortcut icon" href="/logo.jpg">
+    <link rel="apple-touch-icon" href="/logo.jpg">
+</head>
+
+<body data-mode="client">
+    <div class="wrap">
+        <header class="top">
+            <div class="mark" aria-hidden="true">
+                <img src="logo.jpg" alt="" class="mark-img">
+            </div>
+            <div class="brand">Recover+<small data-i18n="brandSub">Bintulu · Deep Tissue & Sports Massage</small></div>
+            <button type="button" id="langToggle" class="btn ghost sm" style="margin-left:auto" aria-label="Switch language">BM</button>
+        </header>
+        <nav class="tabs" role="tablist" aria-label="Sections">
+            <button role="tab" data-v="book" data-i18n="tabBook" aria-selected="true">Book</button>
+            <button role="tab" data-v="manage" data-i18n="tabManage" aria-selected="false">My booking</button>
+        </nav>
+
+        <!-- BOOK -->
+        <section id="v-book" class="stack">
+            <div id="phasePick" class="stack">
+                <div class="panel">
+                    <h2 data-i18n="secService">Service</h2>
+                    <div class="svc" id="svcCards"></div>
+                    <div class="pay-alert" role="note">
+                        <span class="pay-badge" data-i18n="importantBadge">Important</span>
+                        <strong data-i18n="payAlert">Deposit RM30 is paid through WhatsApp. Balance payment is done after massage (with masseur therapist).</strong>
+                    </div>
+                    <div class="f" id="stationWrap" style="margin:12px 0">
+                        <span data-i18n="stationLabel" style="font-size:1rem;font-weight:700;display:block;margin-bottom:6px">Station location</span>
+                        <div class="row" role="radiogroup" aria-label="Station location" style="gap:10px;flex-wrap:wrap">
+                            <label class="check rp-station-pill">
+                                <input type="radio" name="stationSel" value="abf" checked>
+                                <span>Kidurong</span>
+                            </label>
+                            <label class="check rp-station-pill">
+                                <input type="radio" name="stationSel" value="loc2">
+                                <span>Jepak</span>
+                            </label>
+                        </div>
+                    </div>
+                    <p id="stationNotice" class="notice" style="margin:6px 0 0;font-size:0.9rem" hidden></p>
+                    <label class="check"><input type="checkbox" id="outcall">
+                        <span><b data-i18n="outcallLabel">Outcall to my place</b> (+RM <span class="fee"></span>)<br>
+                            <span class="note" data-i18n="outcallNote">Inform Location through WhatsApp</span></span></label>
+                </div>
+
+                <div class="panel">
+                    <h2 data-i18n="secWhen">Day and time</h2>
+                    <div id="pickerBook"></div>
+                    <p class="note" id="pickNote"></p>
+                </div>
+
+                <div class="panel">
+                    <h2 data-i18n="secDetails">Your details</h2>
+                    <div class="fields">
+                        <label class="f"><span data-i18n="lblName">Name</span><input type="text" id="fName" autocomplete="name"
+                                data-i18n-placeholder="phName" placeholder="e.g. Aiman"></label>
+                        <label class="f"><span data-i18n="lblPhone">WhatsApp number</span><input type="tel" id="fPhone" autocomplete="tel"
+                                data-i18n-placeholder="phPhone" placeholder="e.g. 012 345 6789"></label>
+                    </div>
+                    <label class="f" id="addrWrap" hidden><span data-i18n="lblAddr">Outcall address</span><input type="text" id="fAddr"
+                            data-i18n-placeholder="phAddr" placeholder="House number, street, area"></label>
+                    <label class="f"><span data-i18n="lblNotes">Sore or injured areas (optional)</span><input type="text" id="fNotes"
+                            data-i18n-placeholder="phNotes" placeholder="e.g. right calf tight after run"></label>
+                    <p id="summary" class="note">Pick a time to continue.</p>
+                    <div class="row"><button class="btn" id="holdBtn" disabled data-i18n="holdBtnDefault">Hold this slot</button></div>
+                </div>
+
+                <div class="panel">
+                    <h3 data-i18n="secRules">Booking rules</h3>
+                    <ul class="rules" id="ruleList"></ul>
+                </div>
+            </div>
+
+            <div id="phaseHold" class="panel" hidden></div>
+            <div id="phaseEnd" class="panel" hidden></div>
+        </section>
+
+        <!-- MANAGE -->
+        <section id="v-manage" class="stack" hidden>
+            <div class="panel">
+                <h2 data-i18n="findTitle">Find your booking</h2>
+                <p class="note" data-i18n="findNote">Your code is in the confirmation message, like RP-4F7K. In the real version this is a private link, so there is nothing to type.</p>
+                <div class="row">
+                    <input type="text" id="codeIn" placeholder="RP-XXXX" style="max-width:200px"
+                        autocapitalize="characters" aria-label="Booking code">
+                    <button class="btn" id="codeGo" data-i18n="findBtn">Find</button>
+                </div>
+            </div>
+            <div id="manageOut" class="stack"></div>
+        </section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
