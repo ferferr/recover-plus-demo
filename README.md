@@ -26,6 +26,11 @@ The live production version integrates **Firebase Authentication** and **Cloud F
 - **Backend / Database (Production):** Firebase Auth & Cloud Firestore
 - **Hosting:** Netlify
 
+## Known Limitations & Future Improvements
+- **All in one file:** All the JavaScript logic is kept inside a single file, which could be split up later to make it easier to maintain.
+- **Slow first load in demo mode:** The fake example bookings might take a quick second to show up the very first time you open the page.
+- **No login in demo mode:** Owner login is turned off here so anyone can test the dashboard freely.
+
 ## Feedback & Contributions
 If you spot anything that can be fixed, refactored, or improved—whether it's code structure, UI/UX, or security—feel free to open an issue, submit a pull request, or let me know!
 
